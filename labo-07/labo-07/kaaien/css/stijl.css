@@ -1,0 +1,103 @@
+/* stijl.css - labo 7, kaaien (reset.css is linked before this file) */
+
+/* === fonts === */
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-latin-wght-normal.woff2") format("wolff2");
+}
+/* === tokens === */
+:root {
+--color-surface: hsl(200 30% 97%);
+--color-ink: hsl(205 40% 12%);
+--color-muted: hsl(205 12% 40%);
+--color-accent: hsl(200 70% 32%);
+--color-line: hsl(200 20% 82%);
+--color-overlay: rgb(0 0 0 / 0.55);
+--font-heading: "Fraunces", Georgia, serif;
+--font-body: Verdana, sans-serif;
+--text-s: 0.8rem;
+--text-m: 1rem;
+--text-l: 1.25rem;
+--text-xl: 1.563rem;
+--space-xs: 0.25rem;
+--space-s: 0.5rem;
+--space-m: 1rem;
+--space-l: 2rem;
+--space-xl: 4rem;
+}
+/* === base === */
+
+body{ background-color: var(--color-line);}
+
+.held {
+    min-height: 70svh;
+    background-image: url(../afbeeldingen/kaaien.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: clamp(1rem, 5vw, 4rem);
+}
+
+.paneel {
+    max-width: 36rem;
+    padding: var(--space-l);
+    background-color: var(--color-overlay);
+    color: var(--color-surface);
+}
+
+.bovenkop{
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+}
+
+h1 {
+    font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.lead {
+    margin-bottom: var(--space-l);
+}
+
+.knop {
+    background-color: var(--color-accent);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: var(--space-s) var(--space-l);
+}
+
+main{
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: var(--space-l);
+    grid-template-rows: 1fr;
+    padding: var(--space-xl) var(--space-m);
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.praktisch{
+    grid-column: 2;
+    border: 1px solid var(--color-accent);
+    padding: var(--space-m);
+    src: url(../afbeeldingen/kompas.png);
+    
+}
+
+
+h2 {
+    font-size: var(--text-xl);
+    color: var(--color-accent);
+}
+
+footer {
+    background-image: url(../afbeeldingen/golfjes.png);
+    padding: var(--space-xl);
+}
+/* === the hero: photo as background, text on a dark panel (7.10, F7.10) === */
+
+/* === main, aside with a corner decoration, footer with a repeating tile === */
