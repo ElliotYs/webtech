@@ -1,0 +1,56 @@
+/* stijl.css - labo 8, pijlen (reset.css is linked before this file) */
+
+/* === tokens: colours, the three shapes, one duration and one curve === */
+:root {
+--papier--: hsl(47 20% 92%);
+--oranje--: hsl(28 78% 58%);
+--groen--: hsl(113 62% 64%);
+--blauw--: hsl(190 60% 65%);
+
+--pijl-rechts--: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%, 40% 50%); 
+--vierkant--: polygon(0 0, 100% 0, 100% 50%, 100% 100%, 0 100%, 0 50%);
+--pijl-links--: polygon(40% 0, 100% 0, 60% 50%, 100% 100%, 40% 100%, 0 50%);
+
+--duur--: 6s;
+--curve--: ease-in-out;
+}
+
+@keyframes vormen {
+    0%, 100% {clip-path: var(--pijl-rechts--); background-color: var(--oranje--);}
+    33% {clip-path: var(--vierkant--); background-color: var(--groen--);}
+    66% {clip-path: var(--pijl-links--); background-color: var(--blauw--);}
+}
+
+body{
+    background-color: var(--papier--);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100svh;
+}
+
+.rooster {
+    display: grid; 
+    grid-template-columns: repeat(3,10rem);
+    gap: 3rem;
+    justify-content: center;
+}
+
+.tegel {
+    animation: vormen;
+    animation-duration: var(--duur--);
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+    height: 8rem;
+    align-items: center;
+}
+
+.tegel:nth-child(odd){animation-delay: 3s;}
+
+/* === the grid in the middle of the window (4.7) === */
+
+/* === the tiles: a shape and a colour that change together (8.4, 8.6) === */
+
+/* === keyframes: three stops === */
+
+/* === reduced motion (8.5) === */
